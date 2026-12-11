@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "profiles": {
+    "fast": ["ui-review"],
+    "release": ["ui-review", "static-sanity"]
+  },
+  "checks": [
+    {
+      "id": "ui-review",
+      "title": "T0-M7 UI fixture acceptance",
+      "kind": "acceptance",
+      "argv": ["node", "scripts/check-ui-review.mjs"],
+      "required": true,
+      "timeoutMs": 30000,
+      "requirementIds": ["T0-M7-A"],
+      "acceptanceIds": ["T0-M7-UI-01"]
+    },
+    {
+      "id": "static-sanity",
+      "title": "Static fixture files exist",
+      "kind": "test",
+      "argv": ["node", "scripts/check-static.mjs"],
+      "required": true,
+      "timeoutMs": 30000
+    }
+  ]
+}
