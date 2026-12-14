@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UI fixture · git-e2e-test</title>
+<style>
+  body { font: 14px/1.6 -apple-system, "PingFang SC", sans-serif; margin: 0; background: #f6f7f9; color: #1c1f23; }
+  .wrap { max-width: 560px; margin: 56px auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px; }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  p.hint { color: #6b7280; margin: 0 0 22px; }
+  .row { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: #374151; margin-bottom: 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+  .actions { display: flex; gap: 10px; margin-top: 24px; }
+  .btn { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+  .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  /* 缺陷：主按钮宽度写死 96px 且 nowrap + hidden，四字文案被裁掉一半 */
+  .btn.primary { width: 76px; white-space: nowrap; overflow: hidden; padding-left: 0; padding-right: 0; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>创建部署任务</h1>
+    <p class="hint">填写目标环境后提交，系统会把任务排进队列。</p>
+    <div class="row"><label for="env">目标环境</label><input id="env" value="staging"></div>
+    <div class="row"><label for="tag">版本标签</label><input id="tag" value="v0.1.0"></div>
+    <div class="actions">
+      <button class="btn primary" id="submit" type="button">提交并继续</button>
+      <button class="btn" type="button">取消</button>
+    </div>
+  </div>
+</body>
+</html>
