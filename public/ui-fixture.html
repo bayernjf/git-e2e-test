@@ -14,8 +14,8 @@
   .actions { display: flex; gap: 10px; margin-top: 24px; }
   .btn { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
   .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-  /* 缺陷：主按钮宽度写死 96px 且 nowrap + hidden，四字文案被裁掉一半 */
-  .btn.primary { width: 76px; white-space: nowrap; overflow: hidden; padding-left: 0; padding-right: 0; }
+  /* 缺陷修复：主按钮随内容自适应宽度，四字文案完整显示 */
+  .btn.primary { width: auto; overflow: visible; }
 </style>
 </head>
 <body>
