@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UI fixture 2 · git-e2e-test</title>
+<style>
+  body { font: 14px/1.6 -apple-system, "PingFang SC", sans-serif; margin: 0; background: #f6f7f9; color: #1c1f23; }
+  .wrap { max-width: 620px; margin: 48px auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+  .head { padding: 18px 24px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; }
+  .head h1 { font-size: 16px; margin: 0; }
+  .body { padding: 8px 24px 24px; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f3f4f6; }
+  .item:last-child { border-bottom: 0; }
+  .name { font-size: 14px; }
+  .meta { color: #6b7280; font-size: 12px; }
+  /* 缺陷：徽标用 absolute 压在行首，且没有给 .item 留出左侧空间，长名字会被盖住 */
+  .item { position: relative; padding-left: 0; }
+  .badge { position: absolute; left: 0; top: 18px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; border-radius: 999px; padding: 1px 8px; font-size: 11px; }
+  .name.long { padding-left: 0; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head"><h1>流水线运行记录</h1><span class="meta">最近 24 小时</span></div>
+    <div class="body">
+      <div class="item"><span class="badge">失败</span><div><div class="name long">build-and-publish-nightly-artifacts</div><div class="meta">12-14 23:12 · 4m 12s</div></div></div>
+      <div class="item"><span class="badge">成功</span><div><div class="name long">unit-tests</div><div class="meta">12-14 22:40 · 1m 03s</div></div></div>
+      <div class="item"><span class="badge">跳过</span><div><div class="name long">e2e-chromium</div><div class="meta">12-14 22:12 · —</div></div></div>
+    </div>
+  </div>
+</body>
+</html>
